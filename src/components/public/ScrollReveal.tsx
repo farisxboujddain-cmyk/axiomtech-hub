@@ -18,6 +18,7 @@ type RevealEntry = {
   setHasTriggered: (v: boolean) => void;
 };
 
+// Single shared IntersectionObserver for all reveals — avoids N observer overhead.
 let observer: IntersectionObserver | null = null;
 const registry = new Map<HTMLElement, RevealEntry>();
 
@@ -66,8 +67,13 @@ export function ScrollReveal({ children, className = "", delay = 0, once = true,
 
   useEffect(register, [register]);
 
+  // If reduced motion, show immediately without animation.
   if (prefersReduced) {
-    return <div ref={ref} className={className} style={{ opacity: 1, transform: "none" }}>{children}</div>;
+    return (
+      <div ref={ref} className={className} style={{ opacity: 1, transform: "none" }}>
+        {children}
+      </div>
+    );
   }
 
   const style = {
@@ -77,5 +83,9 @@ export function ScrollReveal({ children, className = "", delay = 0, once = true,
     transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
   };
 
-  return <div ref={ref} className={className} style={style}>{children}</div>;
+  return (
+    <div ref={ref} className={className} style={style}>
+      {children}
+    </div>
+  );
 }
