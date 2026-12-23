@@ -6,12 +6,12 @@ import { useState, useEffect, useRef } from "react";
 import { LogoMark } from "@/components/ui/icons";
 
 const LINKS = [
-  { href: "/company", label: "Home" },
-  { href: "/company/about", label: "About" },
-  { href: "/company/services", label: "Services" },
-  { href: "/company/projects", label: "Projects & Products" },
-  { href: "/company/technology", label: "Technology" },
-  { href: "/company/contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/projects", label: "Projects & Products" },
+  { href: "/technology", label: "Technology" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function Navbar() {
@@ -48,14 +48,14 @@ export function Navbar() {
         }`}
       >
         <div className="axiom-container flex items-center justify-between px-4 py-3 lg:px-8">
-          <Link href="/company" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <LogoMark size={32} />
             <span className="font-extrabold text-navy-900 tracking-tight">AXIOMTECH</span>
           </Link>
 
           <div className="hidden lg:flex items-center gap-6">
             {LINKS.map((l) => {
-              const isActive = path === l.href || (l.href !== "/company" && path.startsWith(l.href + "/"));
+              const isActive = path === l.href || (l.href !== "/" && path.startsWith(l.href + "/"));
               return (
                 <Link
                   key={l.href}
@@ -74,7 +74,7 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-3 lg:gap-4">
-            <Link href="/company/contact" className="axiom-btn-premium axiom-btn-premium-primary hidden sm:inline-flex hover-lift">
+            <Link href="/contact" className="axiom-btn-premium axiom-btn-premium-primary hidden sm:inline-flex hover-lift">
               Get in touch
             </Link>
             <button
@@ -93,7 +93,7 @@ export function Navbar() {
           <div className="lg:hidden border-t border-slate-100 dark:border-navy-800 bg-white dark:bg-navy-950">
             <div className="axiom-container pt-4 pb-6 px-4 lg:px-8 space-y-2">
               {LINKS.map((l) => {
-                const isActive = path === l.href || (l.href !== "/company" && path.startsWith(l.href + "/"));
+                const isActive = path === l.href || (l.href !== "/" && path.startsWith(l.href + "/"));
                 return (
                   <Link
                     key={l.href}
@@ -106,7 +106,7 @@ export function Navbar() {
                 );
               })}
               <div className="pt-2">
-                <Link href="/company/contact" className="block w-full axiom-btn-premium axiom-btn-premium-accent text-center py-3 rounded-2xl font-semibold hover-lift">
+                <Link href="/contact" className="block w-full axiom-btn-premium axiom-btn-premium-accent text-center py-3 rounded-2xl font-semibold hover-lift">
                   Get in touch
                 </Link>
               </div>

@@ -7,10 +7,6 @@ import { submitContactAction } from "@/actions/contact";
 import { PUBLIC_CONTACT_EMAIL, PUBLIC_X_URL, PUBLIC_LINKEDIN_URL } from "@/lib/site";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact AXIOMTECH. Email: techaxiom0@gmail.com.",
-};
 
 export default function ContactPage() {
   const [state, formAction, isPending] = useActionState(submitContactAction, {

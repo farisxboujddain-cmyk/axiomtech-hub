@@ -52,7 +52,7 @@ export default async function ProjectsPage() {
               <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {g.projects.map((p, pi) => (
                   <ScrollReveal key={p.id} delay={0.2 + pi * 0.07}>
-                    <PublicProjectCard project={p} base="/company/projects" />
+                    <PublicProjectCard project={p} base="/projects" />
                   </ScrollReveal>
                 ))}
               </div>

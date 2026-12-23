@@ -24,7 +24,7 @@ npm install
 npm run images     # regenerate placeholder project artwork (public/projects/*.svg)
 npm run db:seed    # idempotent: demo users, 6 departments, 9 projects, tasks, documents
 npm run build
-npm start          # http://localhost:3000  -> redirects to /login
+npm start          # http://localhost:3000  -> public site at /, hub at /hub
 ```
 
 Development: `npm run dev` (run `db:seed` first). Data + cookie secret live in

@@ -8,16 +8,16 @@ import { initials } from "@/lib/format";
 import type { User } from "@/lib/types";
 
 const NAV = [
-  { href: "/", label: "Overview", icon: "grid", match: (p: string) => p === "/" },
-  { href: "/projects", label: "All Projects", icon: "folder", match: (p: string) => p.startsWith("/projects") },
-  { href: "/products", label: "Products", icon: "box", match: (p: string) => p.startsWith("/products") },
-  { href: "/departments", label: "Departments", icon: "users", match: (p: string) => p.startsWith("/departments") },
-  { href: "/development", label: "Development", icon: "code", match: (p: string) => p.startsWith("/development") },
-  { href: "/tasks", label: "Tasks", icon: "tasks", match: (p: string) => p.startsWith("/tasks") },
-  { href: "/documents", label: "Documents", icon: "doc", match: (p: string) => p.startsWith("/documents") },
-  { href: "/activity", label: "Activity Center", icon: "activity", match: (p: string) => p.startsWith("/activity") },
-  { href: "/settings", label: "Settings", icon: "settings", match: (p: string) => p.startsWith("/settings") },
-  { href: "/profile", label: "Company Profile", icon: "building", match: (p: string) => p.startsWith("/profile") },
+  { href: "/hub", label: "Overview", icon: "grid", match: (p: string) => p === "/hub" },
+  { href: "/hub/projects", label: "All Projects", icon: "folder", match: (p: string) => p.startsWith("/hub/projects") },
+  { href: "/hub/products", label: "Products", icon: "box", match: (p: string) => p.startsWith("/hub/products") },
+  { href: "/hub/departments", label: "Departments", icon: "users", match: (p: string) => p.startsWith("/hub/departments") },
+  { href: "/hub/development", label: "Development", icon: "code", match: (p: string) => p.startsWith("/hub/development") },
+  { href: "/hub/tasks", label: "Tasks", icon: "tasks", match: (p: string) => p.startsWith("/hub/tasks") },
+  { href: "/hub/documents", label: "Documents", icon: "doc", match: (p: string) => p.startsWith("/hub/documents") },
+  { href: "/hub/activity", label: "Activity Center", icon: "activity", match: (p: string) => p.startsWith("/hub/activity") },
+  { href: "/hub/settings", label: "Settings", icon: "settings", match: (p: string) => p.startsWith("/hub/settings") },
+  { href: "/hub/profile", label: "Company Profile", icon: "building", match: (p: string) => p.startsWith("/hub/profile") },
 ];
 
 export function Sidebar({ user }: { user: User }) {

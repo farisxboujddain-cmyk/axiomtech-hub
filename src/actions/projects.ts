@@ -41,7 +41,7 @@ export async function saveProjectAction(_prev: FormState, fd: FormData): Promise
       .run(d.name, d.description, d.category, d.status, d.progress, tech, d.github_url, d.live_url, d.docs_url, d.media_url, d.department_id ?? null, d.is_product, d.featured, d.id);
     logActivity(user, "Updated project", existing.slug, d.name);
     revalidatePath(`/projects/${existing.slug}`); revalidatePath("/projects"); revalidatePath("/"); revalidatePath("/products");
-    redirect(`/projects/${existing.slug}`);
+    redirect(`/hub/projects/${existing.slug}`);
   }
   const slug = uniqueSlug(db, d.name);
   db.prepare(`INSERT INTO projects (slug,name,description,category,status,progress,technologies,github_url,live_url,docs_url,media_url,department_id,is_product,featured,created_by)
@@ -49,7 +49,7 @@ export async function saveProjectAction(_prev: FormState, fd: FormData): Promise
     .run(slug, d.name, d.description, d.category, d.status, d.progress, tech, d.github_url, d.live_url, d.docs_url, d.media_url, d.department_id ?? null, d.is_product, d.featured, user.id);
   logActivity(user, "Created project", slug, d.name);
   revalidatePath("/projects"); revalidatePath("/"); revalidatePath("/products");
-  redirect(`/projects/${slug}`);
+  redirect(`/hub/projects/${slug}`);
 }
 
 export async function archiveProjectAction(fd: FormData): Promise<void> {
@@ -78,7 +78,7 @@ export async function deleteProjectAction(fd: FormData): Promise<void> {
   db.prepare("DELETE FROM projects WHERE id = ?").run(id);
   logActivity(user, "Deleted project", p.slug, p.name);
   revalidatePath("/projects"); revalidatePath("/"); revalidatePath("/products");
-  redirect("/projects");
+  redirect("/hub/projects");
 }
 
 export async function saveTaskAction(_prev: FormState, fd: FormData): Promise<FormState> {

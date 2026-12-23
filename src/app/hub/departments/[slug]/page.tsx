@@ -21,7 +21,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
   const avg = projects.length ? Math.round(projects.reduce((a, p) => a + p.progress, 0) / projects.length) : 0;
   return (
     <>
-      <BackLink href="/departments" label="All departments" />
+      <BackLink href="/hub/departments" label="All departments" />
       <PageHeader eyebrow="AXIOMTECH department" title={dept.name} desc={dept.description}
         action={<span className="grid h-14 w-14 place-items-center rounded-2xl bg-navy-900 text-white"><Icon name={dept.icon} size={26} /></span>} />
       <section className="mb-8 grid gap-4 sm:grid-cols-4">
@@ -35,7 +35,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
       <h2 className="mb-4 text-xl font-extrabold text-navy-900 dark:text-white">Department projects</h2>
       {projects.length ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{projects.map((p) => <ProjectCard key={p.id} project={p} />)}</div>
-      ) : <EmptyState title="No projects in this department yet" desc="Assign projects to this department when editing them (editor access)." action={<Link href="/projects" className="btn btn-ghost">Browse all projects</Link>} />}
+      ) : <EmptyState title="No projects in this department yet" desc="Assign projects to this department when editing them (editor access)." action={<Link href="/hub/projects" className="btn btn-ghost">Browse all projects</Link>} />}
     </>
   );
 }

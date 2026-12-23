@@ -13,7 +13,7 @@ export default async function NewProjectPage() {
   if (user.role === "viewer") redirect("/projects");
   return (
     <>
-      <BackLink href="/projects" label="All projects" />
+      <BackLink href="/hub/projects" label="All projects" />
       <PageHeader eyebrow="Portfolio management" title="Add a project" desc="Create a separate project record. Products in the AXIOMTECH ecosystem keep their own identity and codebase — this hub only tracks the profile." />
       <Card className="p-6 sm:p-8">
         <ProjectForm departments={allDepartmentsSimple()} />

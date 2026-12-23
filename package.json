@@ -9,6 +9,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:seed": "node scripts/seed.mjs",
+    "images": "node scripts/generate-images.mjs",
     "test": "vitest run",
     "smoke": "node scripts/smoke.mjs"
   },

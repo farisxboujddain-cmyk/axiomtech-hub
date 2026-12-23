@@ -31,7 +31,7 @@ export async function registerAction(_prev: FormState, fd: FormData): Promise<Fo
   const user = db.prepare("SELECT * FROM users WHERE id = ?").get(info.lastInsertRowid) as User;
   await createSession(user.id);
   logActivity(user, "Registered", user.email);
-  redirect("/");
+  redirect("/hub");
   return ok("Account created.");
 }
 export async function logoutAction(): Promise<void> {
