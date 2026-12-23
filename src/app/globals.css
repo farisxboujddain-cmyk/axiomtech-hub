@@ -29,3 +29,215 @@ body { @apply bg-[#eef2f7] text-slate-800 antialiased dark:bg-navy-950 dark:text
   .nav-link-active { @apply bg-white text-navy-900 shadow-sm hover:bg-white hover:text-navy-900 dark:bg-white; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ===== AXIOMTECH Corporate Brand Tokens (additive — does not alter internal hub styles) ===== */
+@layer base {
+  :root {
+    --axiom-navy: #1A2A44;
+    --axiom-navy-rgb: 26, 42, 68;
+    --axiom-electric-blue: #0066FF;
+    --axiom-electric-blue-rgb: 0, 102, 255;
+    --axiom-white: #FFFFFF;
+    --axiom-grey-50: #F4F6F9;
+    --axiom-grey-100: #E8ECF1;
+    --axiom-grey-600: #6B7280;
+    --axiom-grey-900: #1F2937;
+    --axiom-font-sans: Inter, ui-sans-system, system-ui, Segoe UI, Roboto, sans-serif;
+  }
+  .dark {
+    --axiom-grey-50: #0E1726;
+    --axiom-grey-100: #16213A;
+    --axiom-grey-600: #9CA3AF;
+    --axiom-grey-900: #E5E7EB;
+  }
+}
+
+@layer components {
+  .axiom-container { @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8; }
+  .axiom-h1 { @apply text-navy-900 dark:text-white; font-family: var(--axiom-font-sans); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .axiom-h2 { @apply text-navy-900 dark:text-white; font-family: var(--axiom-font-sans); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+  .axiom-eyebrow { @apply mb-2 text-[11px] font-bold uppercase tracking-[.2em] text-[#0066FF]; }
+  .axiom-lead { @apply text-lg leading-relaxed text-slate-600 dark:text-slate-300; }
+  .axiom-card { @apply rounded-3xl border border-slate-200 bg-white shadow-card dark:border-navy-800 dark:bg-navy-900; }
+  .axiom-btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] disabled:opacity-50; }
+  .axiom-btn-primary { @apply bg-[#1A2A44] text-white hover:bg-[#0066FF] dark:bg-[#0066FF] dark:hover:bg-[#1A2A44]; }
+  .axiom-btn-ghost { @apply border border-slate-200 bg-white text-navy-900 hover:bg-[#F4F6F9] dark:border-navy-800 dark:bg-navy-950 dark:text-white dark:hover:bg-navy-800; }
+  .axiom-btn-accent { @apply bg-[#0066FF] text-white hover:bg-[#0052CC]; }
+  .axiom-nav-link { @apply flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-[#1A2A44] hover:bg-[#F4F6F9] dark:text-slate-400 dark:hover:text-white dark:hover:bg-navy-900 transition; }
+}
+
+/* ===== AXIOMTECH Corporate Premium Enhancements ===== */
+@layer base {
+  :root {
+    --axiom-heading-serif: "Georgia", "Cambria", "Times New Roman", serif;
+  }
+  html { scroll-behavior: smooth; }
+  :focus-visible { outline: 2px solid #0066FF; outline-offset: 2px; }
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-navy-900 focus:rounded focus:border focus:border-[#0066FF];
+  }
+}
+
+@layer components {
+  .axiom-section { @apply px-4 py-16 lg:py-24; }
+  .axiom-section-inner { @apply axiom-container mx-auto max-w-[1320px]; }
+  .axiom-eyebrow-premium { @apply mb-3 text-[10px] font-bold uppercase tracking-[.25em] text-[#0066FF]; }
+  .axiom-heading { @apply text-navy-900 dark:text-white; font-family: var(--axiom-heading-serif); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+  .axiom-lead-premium { @apply text-lg leading-relaxed text-slate-600 dark:text-slate-300; }
+  .axiom-card-premium { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-navy-800 dark:bg-navy-900 transition hover:border-[#0066FF]/50 dark:hover:border-[#0066FF]/30; }
+  .axiom-btn-premium { @apply axiombtn-base rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] disabled:opacity-50; }
+  .axiom-btn-premium-primary { @apply bg-[#1A2A44] text-white hover:bg-[#0066FF] dark:bg-[#0066FF] dark:hover:bg-[#1A2A44]; }
+  .axiom-btn-premium-ghost { @apply border border-slate-200 bg-white text-navy-900 hover:bg-[#F4F6F9] dark:border-navy-800 dark:bg-navy-950 dark:text-white dark:hover:bg-navy-900; }
+  .axiom-btn-premium-accent { @apply bg-[#0066FF] text-white hover:bg-[#0052CC]; }
+  .axiom-nav-link-premium { @apply flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-[#1A2A44] hover:bg-[#F4F6F9] dark:text-slate-400 dark:hover:text-white dark:hover:bg-navy-900 transition; }
+  .axiom-project-card-premium { @apply card group block p-6 transition hover:-translate-y-1 hover:shadow-lift dark:hover:border-[#0066FF]/30; }
+  .axiom-gradient-bg { @apply bg-gradient-to-br from-[#1A2A44] to-[#0f1e30] dark:from-navy-950 dark:to-navy-900; }
+}
+
+/* ===== AXIOMTECH Motion & Depth System ===== */
+@layer base {
+  :root {
+    --axiom-motion-fast: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    --axiom-motion-base: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    --axiom-motion-slow: 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    --axiom-glow: 0 0 40px rgba(0, 102, 255, 0.10);
+    --axiom-glow-hover: 0 0 60px rgba(0, 102, 255, 0.18);
+  }
+
+  /* Reduced motion — disable all animation */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Entrance animations */
+@keyframes axiom-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes axiom-fade-down {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes axiom-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes axiom-scale-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes axiom-slide-in-left {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes axiom-pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 102, 255, 0.0); }
+  50%    { box-shadow: 0 0 40px rgba(0, 102, 255, 0.25); }
+}
+
+@keyframes axiom-float {
+  0%, 100% { transform: translateY(0); }
+  50%    { transform: translateY(-12px); }
+}
+
+@keyframes axiom-orbit {
+  0%   { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+}
+
+/* Utility classes */
+.axiom-animate-fade-up     { animation: axiom-fade-up var(--axiom-motion-base) both; }
+.axiom-animate-fade-down   { animation: axiom-fade-down var(--axiom-motion-base) both; }
+.axiom-animate-fade-in     { animation: axiom-fade-in var(--axiom-motion-base) both; }
+.axiom-animate-scale-in    { animation: axiom-scale-in var(--axiom-motion-base) both; }
+.axiom-animate-slide-left  { animation: axiom-slide-in-left var(--axiom-motion-base) both; }
+.axiom-animate-pulse-glow  { animation: axiom-pulse-glow 4s ease-in-out infinite; }
+.axiom-animate-float       { animation: axiom-float 6s ease-in-out infinite; }
+.axiom-animate-orbit       { animation: axiom-orbit 12s linear infinite; }
+
+.axiom-delay-1 { animation-delay: 0.1s; }
+.axiom-delay-2 { animation-delay: 0.2s; }
+.axiom-delay-3 { animation-delay: 0.3s; }
+.axiom-delay-4 { animation-delay: 0.4s; }
+.axiom-delay-5 { animation-delay: 0.5s; }
+.axiom-delay-6 { animation-delay: 0.6s; }
+
+/* Depth & glow elements */
+.axiom-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  opacity: 0.12;
+  z-index: 0;
+}
+
+.axiom-glow-orb-blue {
+  background: radial-gradient(circle, rgba(0, 102, 255, 0.35) 0%, transparent 70%);
+}
+
+.axiom-glow-orb-navy {
+  background: radial-gradient(circle, rgba(26, 42, 68, 0.4) 0%, transparent 70%);
+}
+
+.axiom-depth-card {
+  position: relative;
+  transition: transform var(--axiom-motion-base), box-shadow var(--axiom-motion-base), border-color var(--axiom-motion-base);
+}
+
+.axiom-depth-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--axiom-glow-hover);
+  border-color: rgba(0, 102, 255, 0.35);
+}
+
+.axiom-hover-lift {
+  transition: transform var(--axiom-motion-fast), box-shadow var(--axiom-motion-fast);
+}
+
+.axiom-hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+.axiom-tech-ring {
+  position: absolute;
+  border: 1px solid rgba(0, 102, 255, 0.25);
+  border-radius: 50%;
+}
+
+.axiom-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.axiom-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.axiom-text-gradient {
+  background: linear-gradient(135deg, #1A2A44 0%, #0066FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Reversed text gradient for dark mode */
+.dark .axiom-text-gradient {
+  background: linear-gradient(135deg, #0066FF 0%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+

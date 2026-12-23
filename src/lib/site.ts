@@ -28,3 +28,25 @@ export const PROJECT_CATEGORIES = ["Artificial Intelligence", "Productivity", "S
 export function statusLabel(s: string): string {
   return s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
+
+// ===== Public corporate website contact info (additive) =====
+export const PUBLIC_CONTACT_EMAIL = "techaxiom0@gmail.com";
+export const PUBLIC_X_URL = "https://x.com/FBoujeddaien";
+export const PUBLIC_LINKEDIN_URL = "https://www.linkedin.com/in/fares-boujeddien-b28115384/";
+
+/** Projects explicitly approved for public display on the corporate website. Hard-coded allowlist — no DB change. */
+export const PUBLIC_PROJECT_ALLOWLIST = [
+  "axiomtech-ai-hub",
+  "axiomtech-prompt-studio",
+  "orgaai",
+  "kraken",
+  "android-ai",
+  "white-label-ai-library",
+  "axiomtech-web-services",
+] as const;
+
+export type PublicProjectSlug = (typeof PUBLIC_PROJECT_ALLOWLIST)[number];
+
+export function isPublicProject(slug: string): boolean {
+  return PUBLIC_PROJECT_ALLOWLIST.includes(slug as PublicProjectSlug);
+}

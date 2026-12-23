@@ -1,0 +1,30 @@
+# AXIOMTECH — Docker Compose for self-hosting
+# Usage:
+#   cp .env.example .env
+#   Edit .env with your values (AXIOMTECH_SECRET, AXIOMTECH_DATA_DIR, NEXT_PUBLIC_SITE_URL)
+#   docker compose up -d
+#
+# Persistent data: ./data -> /data (SQLite database + secrets)
+version: "3.8"
+
+services:
+  axiomtech-hub:
+    build: .
+    container_name: axiomtech-hub
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - axiomtech-data:/data
+    networks:
+      - axiomtech-net
+
+volumes:
+  axiomtech-data:
+    driver: local
+
+networks:
+  axiomtech-net:
+    driver: bridge
