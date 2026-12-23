@@ -6,15 +6,18 @@ FROM node:22-alpine
 
 WORKDIR /app
 
-# Install production dependencies only
+# Install all dependencies (dev deps required for Next.js build: TypeScript, Tailwind)
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+RUN npm ci && npm cache clean --force
 
 # Copy application source (excluding data directory via .dockerignore)
 COPY . .
 
 # Production build
 RUN npm run build
+
+# Prune dev dependencies after build to keep the image lean
+RUN npm prune --omit=dev && npm cache clean --force
 
 # Data directory for SQLite + secrets (persisted via volume at runtime)
 ENV AXIOMTECH_DATA_DIR=/data

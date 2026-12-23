@@ -5,7 +5,7 @@ import { ProjectAvatar, StatusBadge, ProgressBar } from "@/components/ui/ui";
 import { Icon } from "@/components/ui/icons";
 
 /** Dedicated public project card — does not touch the shared hub ProjectCard. */
-export function PublicProjectCard({ project, base = "/company/projects" }: { project: Project; base?: string }) {
+export function PublicProjectCard({ project, base = "/projects" }: { project: Project; base?: string }) {
   return (
     <Link
       href={`${base}/${project.slug}`}

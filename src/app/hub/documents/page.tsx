@@ -23,7 +23,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
       <form className="card mb-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-end" role="search" aria-label="Search documents">
         <label className="flex-1"><span className="label">Search documents</span><input name="q" defaultValue={q ?? ""} className="input" placeholder="Search title or description…" /></label>
         <button type="submit" className="btn btn-primary">Search</button>
-        {q ? <Link href="/documents" className="btn btn-ghost">Clear</Link> : null}
+        {q ? <Link href="/hub/documents" className="btn btn-ghost">Clear</Link> : null}
       </form>
 
       {canEdit ? (

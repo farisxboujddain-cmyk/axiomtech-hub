@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <section className="axiom-section" id="main-content">
       <div className="axiom-section-inner">
         <ScrollReveal delay={0.05}>
-          <Link href="/company/projects" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0066FF] mb-8 hover:underline transition">
+          <Link href="/projects" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0066FF] mb-8 hover:underline transition">
             ← Back to projects
           </Link>
         </ScrollReveal>

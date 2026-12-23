@@ -50,13 +50,13 @@ export default async function HomePage() {
               </ScrollReveal>
               <ScrollReveal className="flex flex-wrap gap-4 pt-6" delay={0.45}>
                 <Link
-                  href="/company/services"
+                  href="/services"
                   className="axiom-btn-premium axiom-btn-premium-primary hover-lift"
                 >
                   Explore services <Icon name="arrowRight" size={16} className="ml-1" />
                 </Link>
                 <Link
-                  href="/company/projects"
+                  href="/projects"
                   className="axiom-btn-premium axiom-btn-premium-ghost hover-lift"
                 >
                   View projects
@@ -102,7 +102,7 @@ export default async function HomePage() {
                 </ScrollReveal>
               </div>
               <ScrollReveal delay={0.15}>
-                <Link href="/company/projects" className="text-sm font-bold text-[#0066FF] hover:underline transition">
+                <Link href="/projects" className="text-sm font-bold text-[#0066FF] hover:underline transition">
                   All projects →
                 </Link>
               </ScrollReveal>
@@ -110,7 +110,7 @@ export default async function HomePage() {
             <div className="grid gap-8 lg:grid-cols-3">
               {featured.map((p) => (
                 <ScrollReveal key={p.id} className="" delay={0.1 + featured.indexOf(p) * 0.08}>
-                  <PublicProjectCard project={p} base="/company/projects" />
+                  <PublicProjectCard project={p} base="/projects" />
                 </ScrollReveal>
               ))}
             </div>
@@ -131,7 +131,7 @@ export default async function HomePage() {
               </ScrollReveal>
             </div>
             <ScrollReveal delay={0.15}>
-              <Link href="/company/services" className="text-sm font-bold text-[#0066FF] hover:underline transition">
+              <Link href="/services" className="text-sm font-bold text-[#0066FF] hover:underline transition">
                 View all services →
               </Link>
             </ScrollReveal>
@@ -163,7 +163,7 @@ export default async function HomePage() {
               <p className="axiom-lead-premium mx-auto mb-10 max-w-2xl">
                 Tell us about your project. We respond to every inquiry from our team.
               </p>
-              <Link href="/company/contact" className="axiom-btn-premium axiom-btn-premium-accent hover-lift">
+              <Link href="/contact" className="axiom-btn-premium axiom-btn-premium-accent hover-lift">
                 Get in touch <Icon name="arrowRight" size={16} className="ml-1" />
               </Link>
             </div>

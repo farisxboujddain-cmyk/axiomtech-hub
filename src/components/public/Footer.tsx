@@ -3,11 +3,11 @@ import { LogoMark } from "@/components/ui/icons";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 
 const FOOTER_LINKS = [
-  { href: "/company/about", label: "About AXIOMTECH" },
-  { href: "/company/services", label: "Services" },
-  { href: "/company/projects", label: "Projects & Products" },
-  { href: "/company/technology", label: "Technology" },
-  { href: "/company/contact", label: "Contact" },
+  { href: "/about", label: "About AXIOMTECH" },
+  { href: "/services", label: "Services" },
+  { href: "/projects", label: "Projects & Products" },
+  { href: "/technology", label: "Technology" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const SOCIALS = [

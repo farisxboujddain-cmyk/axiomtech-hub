@@ -25,7 +25,7 @@ export default async function DashboardPage() {
         eyebrow="AXIOMTECH · Company overview"
         title={`Good to see you, ${user?.name?.split(" ")[0] ?? "there"}`}
         desc="The central control center for every AXIOMTECH project, product, department and delivery activity."
-        action={canEdit ? <Link href="/projects/new" className="btn btn-primary"><Icon name="plus" size={17} /> New project</Link> : undefined}
+        action={canEdit ? <Link href="/hub/projects/new" className="btn btn-primary"><Icon name="plus" size={17} /> New project</Link> : undefined}
       />
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5" aria-label="Company statistics">
@@ -40,7 +40,7 @@ export default async function DashboardPage() {
         <Card className="p-6 xl:col-span-2">
           <div className="mb-5 flex items-center justify-between">
             <div><h2 className="font-extrabold text-navy-900 dark:text-white">Projects by status</h2><p className="text-[13px] text-slate-500">Live distribution across the portfolio</p></div>
-            <Link href="/projects" className="btn btn-ghost btn-sm">All projects →</Link>
+            <Link href="/hub/projects" className="btn btn-ghost btn-sm">All projects →</Link>
           </div>
           <StatusChart data={statusCounts()} />
         </Card>
@@ -55,7 +55,7 @@ export default async function DashboardPage() {
         <div className="space-y-5 xl:col-span-2">
           <div className="flex items-end justify-between">
             <h2 className="text-xl font-extrabold text-navy-900 dark:text-white">AXIOMTECH products</h2>
-            <Link href="/products" className="text-sm font-bold text-accent hover:underline">View ecosystem →</Link>
+            <Link href="/hub/products" className="text-sm font-bold text-accent hover:underline">View ecosystem →</Link>
           </div>
           {products.length ? (
             <div className="grid gap-4 md:grid-cols-2">
@@ -68,7 +68,7 @@ export default async function DashboardPage() {
             <div className="grid gap-4 md:grid-cols-2">
               {recent.map((p) => <ProjectCard key={p.id} project={p} />)}
             </div>
-          ) : <EmptyState title="No projects yet" desc="Create the first project to populate the hub." action={canEdit ? <Link href="/projects/new" className="btn btn-primary">Add project</Link> : undefined} />}
+          ) : <EmptyState title="No projects yet" desc="Create the first project to populate the hub." action={canEdit ? <Link href="/hub/projects/new" className="btn btn-primary">Add project</Link> : undefined} />}
         </div>
 
         <div className="space-y-5">
@@ -88,7 +88,7 @@ export default async function DashboardPage() {
           <Card className="p-6">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 font-extrabold text-navy-900 dark:text-white"><Icon name="activity" size={19} className="text-accent" /> Recent activity</h2>
-              <Link href="/activity" className="text-[13px] font-bold text-accent hover:underline">View all</Link>
+              <Link href="/hub/activity" className="text-[13px] font-bold text-accent hover:underline">View all</Link>
             </div>
             <ul className="mt-4 space-y-3.5">
               {activity.length ? activity.map((a) => (
@@ -113,7 +113,7 @@ export default async function DashboardPage() {
                 <div key={l} className="rounded-xl bg-navy-50 py-3.5 dark:bg-navy-950"><dt className="order-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{l}</dt><dd className="text-xl font-extrabold text-navy-900 dark:text-white">{v}</dd></div>
               ))}
             </dl>
-            <Link href="/development" className="btn btn-ghost mt-4 w-full">Open development board →</Link>
+            <Link href="/hub/development" className="btn btn-ghost mt-4 w-full">Open development board →</Link>
           </Card>
         </div>
       </section>

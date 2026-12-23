@@ -23,7 +23,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   return (
     <>
       <PageHeader eyebrow="Portfolio management" title="All Projects" desc="Every AXIOMTECH project in one place — search, filter, and open a project to manage its tasks, milestones, links and media."
-        action={canEdit ? <Link href="/projects/new" className="btn btn-primary"><Icon name="plus" size={17} /> Add project</Link> : undefined} />
+        action={canEdit ? <Link href="/hub/projects/new" className="btn btn-primary"><Icon name="plus" size={17} /> Add project</Link> : undefined} />
 
       <form className="card mb-6 flex flex-col gap-3 p-4 md:flex-row md:items-end" role="search" aria-label="Filter projects">
         <label className="flex-1"><span className="label">Search</span>
@@ -44,7 +44,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
         </label>
         <label className="flex items-center gap-2 pb-2.5 text-sm font-medium"><input type="checkbox" name="archived" value="1" defaultChecked={showArchived} className="h-4 w-4 accent-blue-600" /> Include archived</label>
         <button type="submit" className="btn btn-primary">Apply filters</button>
-        {(sp.q || sp.status || sp.category || showArchived) ? <Link href="/projects" className="btn btn-ghost">Clear</Link> : null}
+        {(sp.q || sp.status || sp.category || showArchived) ? <Link href="/hub/projects" className="btn btn-ghost">Clear</Link> : null}
       </form>
 
       <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">{visible.length} project{visible.length === 1 ? "" : "s"} shown{archCount ? ` · ${archCount} archived in total` : ""}</p>
@@ -55,7 +55,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
         </div>
       ) : (
         <EmptyState title="No projects match" desc="Try a different search or filter — or add a new project if you are an editor."
-          action={canEdit ? <Link href="/projects/new" className="btn btn-primary">Add project</Link> : undefined} />
+          action={canEdit ? <Link href="/hub/projects/new" className="btn btn-primary">Add project</Link> : undefined} />
       )}
       {/* status legend */}
       <div className="mt-8 flex flex-wrap gap-2" aria-label="Status legend">

@@ -45,7 +45,7 @@ export function ProjectDetail({ project, role, backHref, backLabel }: { project:
             <StatusBadge status={project.status} />
           </div>
           <div className="mt-6 flex flex-wrap gap-2.5">
-            {canEdit ? <Link href={`/projects/${project.slug}/edit`} className="btn bg-white text-navy-900 hover:bg-navy-50"><Icon name="edit" size={16} /> Edit project</Link> : null}
+            {canEdit ? <Link href={`/hub/projects/${project.slug}/edit`} className="btn bg-white text-navy-900 hover:bg-navy-50"><Icon name="edit" size={16} /> Edit project</Link> : null}
             {isAdmin && project.status !== "archived" ? (
               <form action={archiveProjectAction}><input type="hidden" name="id" value={project.id} /><ConfirmButton label="Archive" confirmText={`Archive ${project.name}? It will be hidden from active lists.`} className="btn bg-white/15 text-white hover:bg-white/25" /></form>
             ) : null}
@@ -169,7 +169,7 @@ export function ProjectDetail({ project, role, backHref, backLabel }: { project:
                   {d.url ? <a href={d.url} target={d.url.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="text-sm font-bold text-accent hover:underline">Open</a> : <span className="text-[12px] text-slate-400">No link</span>}
                 </div>
               ))}
-              <Link href="/documents" className="btn btn-ghost w-full">Open Documents center →</Link>
+              <Link href="/hub/documents" className="btn btn-ghost w-full">Open Documents center →</Link>
             </div>
           ) : (
             <EmptyState title="No documents linked" desc="Link documents to this project from the Documents center." />

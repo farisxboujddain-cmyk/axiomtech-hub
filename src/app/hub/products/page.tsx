@@ -41,9 +41,9 @@ export default function ProductsPage() {
               Projects reserves space for what comes next. Profiles are linked here for management — codebases are not merged.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/projects?status=active" className="btn btn-ghost btn-sm">Active projects</Link>
-              <Link href="/departments" className="btn btn-ghost btn-sm">Owning departments</Link>
-              <Link href="/development" className="btn btn-primary btn-sm">Development board →</Link>
+              <Link href="/hub/projects?status=active" className="btn btn-ghost btn-sm">Active projects</Link>
+              <Link href="/hub/departments" className="btn btn-ghost btn-sm">Owning departments</Link>
+              <Link href="/hub/development" className="btn btn-primary btn-sm">Development board →</Link>
             </div>
           </Card>
         </>

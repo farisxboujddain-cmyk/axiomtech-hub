@@ -64,7 +64,7 @@ export default function ServicesPage() {
                 <h3 className="text-xl font-bold text-navy-900 dark:text-white mb-3 group-hover:text-[#0066FF] dark:group-hover:text-[#5b9cf5] transition-colors duration-300">{s.title}</h3>
                 <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-8 flex-1">{s.desc}</p>
                 <Link
-                  href="/company/contact"
+                  href="/contact"
                   className="axiom-btn-premium axiom-btn-premium-ghost w-fit self-start hover-lift"
                 >
                   Discuss this service <span className="ml-1">→</span>
@@ -81,7 +81,7 @@ export default function ServicesPage() {
               We engineer systems that are correct by construction, easy to operate, and built to
               last — owned by the people who use them.
             </p>
-            <Link href="/company/contact" className="axiom-btn-premium axiom-btn-premium-primary hover-lift">
+            <Link href="/contact" className="axiom-btn-premium axiom-btn-premium-primary hover-lift">
               Start a conversation
             </Link>
           </div>

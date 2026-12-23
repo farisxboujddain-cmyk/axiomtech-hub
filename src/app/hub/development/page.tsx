@@ -56,7 +56,7 @@ export default function DevelopmentPage() {
               </div>
             )) : <p className="text-sm text-slate-500">Nothing is marked in-progress right now.</p>}
           </div>
-          <Link href="/tasks" className="btn btn-ghost mt-4 w-full">Open Tasks center →</Link>
+          <Link href="/hub/tasks" className="btn btn-ghost mt-4 w-full">Open Tasks center →</Link>
         </Card>
 
         <Card className="p-6">

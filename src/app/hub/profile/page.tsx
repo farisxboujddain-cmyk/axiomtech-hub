@@ -77,8 +77,8 @@ export default function CompanyProfilePage() {
               <li className="flex gap-2"><span className="text-slate-400">—</span> Placeholder copy and demo data are labelled and fully editable by editors.</li>
             </ul>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/" className="btn btn-primary btn-sm">Back to Overview</Link>
-              <Link href="/products" className="btn btn-ghost btn-sm">Explore products</Link>
+              <Link href="/hub" className="btn btn-primary btn-sm">Back to Overview</Link>
+              <Link href="/hub/products" className="btn btn-ghost btn-sm">Explore products</Link>
             </div>
           </Card>
         </div>
