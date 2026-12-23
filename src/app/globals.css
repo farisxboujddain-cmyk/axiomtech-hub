@@ -55,7 +55,7 @@ body { @apply bg-[#eef2f7] text-slate-800 antialiased dark:bg-navy-950 dark:text
   .axiom-eyebrow { @apply mb-3 text-[10px] font-bold uppercase tracking-[.25em] text-[#0066FF]; }
   .axiom-lead { @apply text-lg leading-relaxed text-slate-600 dark:text-slate-300; }
   .axiom-card-premium { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-navy-800 dark:bg-navy-900 transition hover:border-[#0066FF]/50 dark:hover:border-[#0066FF]/30; }
-  .axiom-depth-card { @apply card group block p-6 transition hover:-translate-y-1 hover:shadow-lift dark:hover:border-[#0066FF]/30; }
+  .axiom-depth-card { @apply card block p-6 transition hover:-translate-y-1 hover:shadow-lift dark:hover:border-[#0066FF]/30; }
   .axiom-btn-premium { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] disabled:opacity-50; }
   .axiom-btn-premium-primary { @apply bg-[#1A2A44] text-white hover:bg-[#0066FF] dark:bg-[#0066FF] dark:hover:bg-[#1A2A44]; }
   .axiom-btn-premium-ghost { @apply border border-slate-200 bg-white text-navy-900 hover:bg-[#F4F6F9] dark:border-navy-800 dark:bg-navy-950 dark:text-white dark:hover:bg-navy-900; }
