@@ -8,13 +8,17 @@ declare global {
 const uri = process.env.MONGODB_URI;
 const dbName = process.env.MONGODB_DB_NAME || "axiomtech_prototype";
 
-if (!uri) {
-  throw new Error("MONGODB_URI is required for the MongoDB prototype module");
+/** True when a MongoDB connection string is configured. Safe to call at import time. */
+export function isMongoConfigured(): boolean {
+  return Boolean(uri);
 }
 
 export async function getMongoDb(): Promise<Db> {
+  if (!uri) {
+    throw new Error("MONGODB_URI is required to connect to MongoDB");
+  }
   if (!global.__axiomMongoClient) {
-    global.__axiomMongoClient = new MongoClient(uri!, {
+    global.__axiomMongoClient = new MongoClient(uri, {
       serverApi: ServerApiVersion.v1,
     });
     await global.__axiomMongoClient.connect();
